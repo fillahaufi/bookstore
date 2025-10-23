@@ -1,0 +1,44 @@
+<% content_for :title, "Users - Bookstore" %>
+<% content_for :page_title, "Users" %>
+<% content_for :page_subtitle, "Everyone who helps run the store." %>
+<% content_for :actions do %>
+  <%= link_to "Add user", new_user_path, class: "inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-400" %>
+<% end %>
+
+<div class="rounded-xl border border-slate-200 bg-white shadow-sm">
+  <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-slate-200">
+      <thead class="bg-slate-50 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <tr>
+          <th scope="col" class="px-6 py-4">Name</th>
+          <th scope="col" class="px-6 py-4">Email</th>
+          <th scope="col" class="px-6 py-4">Role</th>
+          <th scope="col" class="px-6 py-4">Joined</th>
+          <th scope="col" class="px-6 py-4 text-right"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100 text-sm">
+        <% @users.each do |user| %>
+          <tr class="hover:bg-slate-50/80">
+            <td class="px-6 py-4 font-medium text-slate-900"><%= link_to user.name, user, class: "hover:underline" %></td>
+            <td class="px-6 py-4 text-slate-600"><%= user.email %></td>
+            <td class="px-6 py-4 text-slate-600"><%= user.role.titleize %></td>
+            <td class="px-6 py-4 text-slate-500"><%= user.created_at.strftime("%b %e, %Y") %></td>
+            <td class="px-6 py-4 text-right">
+              <div class="inline-flex items-center gap-3 text-xs font-medium">
+                <%= link_to "Edit", edit_user_path(user), class: "text-indigo-600 hover:text-indigo-500" %>
+                <%= link_to "Delete", user_path(user), data: { turbo_confirm: "Remove #{user.name}?", turbo_method: :delete }, class: "text-rose-600 hover:text-rose-500" %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <% if @users.empty? %>
+    <div class="px-6 py-10 text-center text-sm text-slate-500">
+      No users yet. Add your teammates so they can help manage the catalog.
+    </div>
+  <% end %>
+</div>

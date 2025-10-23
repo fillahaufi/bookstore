@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Bookstore" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Bookstore">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <%= stylesheet_link_tag :application, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="min-h-screen bg-slate-100 text-slate-900">
+    <div class="md:flex md:min-h-screen">
+      <%= render "layouts/sidebar" %>
+
+      <div class="flex-1">
+        <header class="bg-white shadow-sm">
+          <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+            <div>
+              <% page_title = content_for?(:page_title) ? content_for(:page_title) : controller_name.titleize %>
+              <h1 class="text-xl font-semibold text-slate-900"><%= page_title %></h1>
+              <p class="text-sm text-slate-500"><%= content_for?(:page_subtitle) ? content_for(:page_subtitle) : "Manage your bookstore data with ease." %></p>
+            </div>
+            <%= yield :actions %>
+          </div>
+        </header>
+
+        <main class="mx-auto max-w-6xl p-6">
+          <% if notice %>
+            <div class="mb-4 rounded-md border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+              <%= notice %>
+            </div>
+          <% end %>
+          <% if alert %>
+            <div class="mb-4 rounded-md border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+              <%= alert %>
+            </div>
+          <% end %>
+
+          <%= yield %>
+        </main>
+      </div>
+    </div>
+  </body>
+</html>

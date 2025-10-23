@@ -1,0 +1,7 @@
+<% content_for :title, "New User - Bookstore" %>
+<% content_for :page_title, "Invite a new user" %>
+<% content_for :page_subtitle, "Add someone to your team." %>
+
+<div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+  <%= render "form", user: @user %>
+</div>

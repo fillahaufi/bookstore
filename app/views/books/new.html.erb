@@ -1,0 +1,7 @@
+<% content_for :title, "New Book - Bookstore" %>
+<% content_for :page_title, "Add a new book" %>
+<% content_for :page_subtitle, "Fill in the details below." %>
+
+<div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+  <%= render "form", book: @book %>
+</div>

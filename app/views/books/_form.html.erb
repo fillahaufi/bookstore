@@ -1,0 +1,50 @@
+<%= form_with model: book, class: "space-y-6" do |form| %>
+  <% if book.errors.any? %>
+    <div class="rounded-md border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">
+      <p class="font-semibold">Please fix the following:</p>
+      <ul class="mt-2 list-disc pl-5">
+        <% book.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="grid gap-6 md:grid-cols-2">
+    <div class="flex flex-col">
+      <%= form.label :title, class: "text-sm font-medium text-slate-700" %>
+      <%= form.text_field :title, class: "mt-2 rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200", placeholder: "Eloquent Ruby" %>
+    </div>
+
+    <div class="flex flex-col">
+      <%= form.label :author, class: "text-sm font-medium text-slate-700" %>
+      <%= form.text_field :author, class: "mt-2 rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200", placeholder: "Russ Olsen" %>
+    </div>
+
+    <div class="flex flex-col">
+      <%= form.label :published_on, "Publication date", class: "text-sm font-medium text-slate-700" %>
+      <%= form.date_field :published_on, class: "mt-2 rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200" %>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div class="flex flex-col">
+        <%= form.label :price, class: "text-sm font-medium text-slate-700" %>
+        <%= form.number_field :price, step: 0.01, min: 0, class: "mt-2 rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200", placeholder: "19.99" %>
+      </div>
+      <div class="flex flex-col">
+        <%= form.label :stock, "Copies in stock", class: "text-sm font-medium text-slate-700" %>
+        <%= form.number_field :stock, min: 0, class: "mt-2 rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200", placeholder: "10" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex flex-col">
+    <%= form.label :description, class: "text-sm font-medium text-slate-700" %>
+    <%= form.text_area :description, rows: 4, class: "mt-2 rounded-lg border border-slate-300 px-3 py-2 text-sm shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200", placeholder: "Short summary or notes" %>
+  </div>
+
+  <div class="flex items-center gap-3">
+    <%= form.submit class: "inline-flex items-center rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-400" %>
+    <%= link_to "Cancel", books_path, class: "text-sm font-medium text-slate-600 hover:text-slate-900" %>
+  </div>
+<% end %>

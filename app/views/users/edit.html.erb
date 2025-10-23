@@ -1,0 +1,7 @@
+<% content_for :title, "Edit User - Bookstore" %>
+<% content_for :page_title, "Edit #{ @user.name }" %>
+<% content_for :page_subtitle, "Update their details or role." %>
+
+<div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
+  <%= render "form", user: @user %>
+</div>
